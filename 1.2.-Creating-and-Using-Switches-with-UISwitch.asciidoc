@@ -1,0 +1,20 @@
+----
+- (void) alertTwo
+{
+    
+    UIAlertView *aletrshow = [[UIAlertView alloc]
+                              initWithTitle:@"Credit Card Number"
+                              message:@"Please enter your credit card number:"
+                              delegate:self
+                              cancelButtonTitle:@"Cancel"
+                              otherButtonTitles:@"Ok", nil];
+    
+     [aletrshow setAlertViewStyle:UIAlertViewStylePlainTextInput];
+    /* Display a numerical keypad for this text field */
+    UITextField *textField = [aletrshow textFieldAtIndex:0];
+    textField.keyboardType = UIKeyboardTypeNumberPad;
+    
+    [aletrshow show];
+    
+}
+----
