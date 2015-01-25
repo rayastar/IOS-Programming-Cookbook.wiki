@@ -1,0 +1,25 @@
+1.1 Designated initializer. viewDidAppear: Notifies the view controller that its view was added to a view hierarchy.
+----
+- (void) viewDidAppear:(BOOL)paramAnimated
+{
+    UIAlertView *alert = [[UIAlertView alloc]
+                              initWithTitle:@"Alert"
+                              message:@"You've been delivered an alert"
+                              delegate:nil
+                              cancelButtonTitle:@"Cancel"
+                              otherButtonTitles:@"Ok", @"Other button", nil];
+      [alert show];
+}
+
+image::https://github.com/rayastar/IOS-Programming-Cookbook/blob/master/1.1%20Alert/images/one.png[standart alert view]
+----
+Alert views can take various styles. The UIAlertView class has a property called alert ViewStyle of type UIAlertViewStyle:
+----
+typedef NS_ENUM(NSInteger, UIAlertViewStyle){ 
+    UIAlertViewStyleDefault = 0,
+    UIAlertViewStyleSecureTextInput,
+    UIAlertViewStylePlainTextInput,
+    UIAlertViewStyleLoginAndPasswordInput
+};
+----
+
