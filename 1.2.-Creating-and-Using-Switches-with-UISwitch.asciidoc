@@ -1,20 +1,45 @@
+Let’s create a property of type UISwitch and call it mainSwitch:
 ----
-- (void) alertTwo
+#import "ViewController.h"
+
+@interface ViewController ()
+@property (nonatomic, strong) UISwitch *mainSwitch;
+@end
+----
+Let’s create our switch and place it on our view controller’s view:
+----
+- (void)viewDidLoad
 {
+    [super viewDidLoad];
     
-    UIAlertView *aletrshow = [[UIAlertView alloc]
-                              initWithTitle:@"Credit Card Number"
-                              message:@"Please enter your credit card number:"
-                              delegate:self
-                              cancelButtonTitle:@"Cancel"
-                              otherButtonTitles:@"Ok", nil];
+    self.mainSwitch = [[UISwitch alloc] initWithFrame:CGRectMake(100, 100, 55, 60)];
+    [self.view addSubview:self.mainSwitch];
+    [self.mainSwitch setOn:YES animated:YES];
     
-     [aletrshow setAlertViewStyle:UIAlertViewStylePlainTextInput];
-    /* Display a numerical keypad for this text field */
-    UITextField *textField = [aletrshow textFieldAtIndex:0];
-    textField.keyboardType = UIKeyboardTypeNumberPad;
+    /* Adjust the off-mode tint color */
+    self.mainSwitch.tintColor = [UIColor redColor];
+    /* Adjust the on-mode tint color */
+    self.mainSwitch.onTintColor = [UIColor brownColor];
+    /* Also change the knob's tint color */
+    self.mainSwitch.thumbTintColor = [UIColor greenColor];
     
-    [aletrshow show];
+    if ([self.mainSwitch isOn]) {
+        
+        NSLog(@"yes");
+    } else {
+        NSLog(@"No");
+       
+    }
+    
+    [self.mainSwitch addTarget:self action:@selector(switchIsChanged:)
+              forControlEvents:UIControlEventValueChanged];
     
 }
-----
+
+- (void) switchIsChanged:(UISwitch *)paramSender{
+  //  NSLog(@"Sender is = %@", paramSender);
+    if ([paramSender isOn]){
+        NSLog(@"The switch is turned on.");
+    }else{
+        NSLog(@"The switch is turned off.");
+}
