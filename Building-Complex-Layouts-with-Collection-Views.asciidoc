@@ -28,6 +28,7 @@ Let’s explore the full-screen scenario first. Follow these steps to create a s
 }
 ----
 5.2. Assigning a Data Source to a Collection View
+
 The data source of the collection view, like that in table views, is responsible for pro‐ viding enough data to the collection view so that it can render its contents on the screen. The way things are rendered on the screen is not the data source’s job. That is the layout’s job. The cells that the layout displays on your collection view will ultimately be provided by your collection view’s data source.
 Here are the required methods of the UICollectionViewDataSource protocol that you have to implement in your data source:
 collectionView:numberOfItemsInSection:
@@ -50,6 +51,7 @@ return nil;
 @end
 ----
 5.3. Providing a Flow Layout to a Collection View
+
 A flow layout can easily be instantiated, but before it can be passed to a collection view, it has to be configured. Here we are going to discuss the various properties that you can tweak on an instance of the UICollectionViewFlowLayout class and how they can affect the rendering of your collection view cells:
 
 *minimumLineSpacing*
