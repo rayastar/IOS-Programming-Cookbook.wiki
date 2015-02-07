@@ -1,0 +1,44 @@
+A text field allows only a single line of text to be input/displayed. As a result, the default height of a text field is only 31 points. In Interface Builder, this height cannot be modified, but if you are creating your text field in code, you can change the text field’s height. A change in height, though, will not change the number of lines you can render in a text field, which is always 1.
+
+Let’s start with the implementation file of our view controller to define our text field:
+----
+@interface ViewController () <UITextFieldDelegate>
+@property (nonatomic, strong) UITextField *myTextField;
+@property (nonatomic, strong) UILabel *labelCounter;
+@property (nonatomic, strong) UILabel *currencyLabel;
+@end
+----
+And then let’s create the text field:
+----
+@implementation ViewController
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    
+    CGRect textFieldFrame = CGRectMake(0.0f,
+                                       0.0f,
+                                       200.0f,
+                                       20.0f);
+    self.myTextField = [[UITextField alloc]
+                        initWithFrame:textFieldFrame];
+    self.myTextField.delegate = self;
+    self.myTextField.borderStyle = UITextBorderStyleRoundedRect;
+    self.myTextField.contentVerticalAlignment =
+    UIControlContentVerticalAlignmentCenter;
+    self.myTextField.textAlignment = NSTextAlignmentCenter;
+    self.myTextField.text = @"Sir Richard Branson";
+    self.myTextField.center = self.view.center;
+    [self.view addSubview:self.myTextField];
+}
+----
+In order to create this text field, we used various properties of UITextField.
+
+borderStyle
+This property is of type UITextBorderStyle and specifies how the text field should render its borders.
+contentVerticalAlignment
+This value is of type UIControlContentVerticalAlignment and tells the text field how the text should appear, vertically, in the boundaries of the control. If we didn’t center the text vertically, it would appear on the top-left corner of the text field by default.
+textAlignment
+This property is of type NSTextAlignment and specifies the horizontal alignment of the text in a text field. In this example, we have centered the text horizontally.
+text
+This is a read/write property: you can both read from it and write to it. Reading from it will return the text field’s current text, and writing to it will set the text field’s text to the value that you specify.
