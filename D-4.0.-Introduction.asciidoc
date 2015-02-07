@@ -53,12 +53,13 @@ We feed data to a table view using its data source, as we will see in Recipe 4.1
 }
 ----
 Messages sent to the delegate object of a table view carry a parameter that tells the delegate object which table view has fired that message in its delegate. This is very important to note because you might, under certain circumstances, require more than one table view to be placed on one object (usually a view). Because of this, it is highly recommended that you make your decisions based on which table view has actually sent that specific message to your delegate object, like so:
------ (CGFloat)     tableView:(UITableView *)tableView
+----- 
+(CGFloat)     tableView:(UITableView *)tableView
   heightForRowAtIndexPath:(NSIndexPath *)indexPath{
     if ([tableView isEqual:self.myTableView]){
         return 100.0f;
     }
     return 40.0f;
 }
-----
+-----
 The location of a cell in a table view is represented by its index path. An index path is the combination of the section and the row index, where the section index is the zero- based index specifying which grouping or section each cell belongs to, and the cell index is the zero-based index of that particular cell in its section.
