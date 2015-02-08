@@ -83,8 +83,10 @@ For this example code, I’ve prepared three images: an iPhone, an iPad, and a M
     [self.myScrollView addSubview:macBookAirImageView];
 }
 
-- (UIImageView *) newImageViewWithImage:(UIImage *)paramImage frame:(CGRect)paramFrame{
-    UIImageView *result = [[UIImageView alloc] initWithFrame:paramFrame]; result.contentMode = UIViewContentModeScaleAspectFit;
+- (UIImageView *) newImageViewWithImage:(UIImage *)paramImage frame:(CGRect)paramFrame
+{
+    UIImageView *result = [[UIImageView alloc] initWithFrame:paramFrame]; 
+    result.contentMode = UIViewContentModeScaleAspectFit;
     result.image = paramImage;
     return result;
 }
