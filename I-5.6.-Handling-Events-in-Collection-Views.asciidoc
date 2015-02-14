@@ -30,8 +30,62 @@ There are more things that you may want to do with your collection view by liste
 **collectionView:didHighlightItemAtIndexPath:** Gets called on the delegate when a cell becomes highlighted.
 
 **collectionView:didUnhighlightItemAtIndexPath:** Gets called on the delegate when a cell comes out of the highlighted state. This method gets called when the user successfully finishes the tap event (pushes her finger on the item and lifts her finger off it, generating the tap gesture) or it can get called if the user cancels her earlier highlighting of the cell by dragging her finger out of the boundaries of the cell.
+
 **collectionView:didSelectItemAtIndexPath:** This method gets called on the delegate object when a given cell becomes selected. The cell is always highlighted before it is selected.
 
 **collectionView:didDeselectItemAtIndexPath:** Gets called on the delegate object when the cell comes out of the selected state.
 
 So let’s build an app according to our earlier requirements. We want to fade out the cell and fade it back in when it becomes selected. In your UICollectionViewController instance, implement the collectionView:didSelectItemAtIndexPath: method like so:
+----
+#import "ViewController.h"
+#import "MyCollectionViewCell.h"
+
+static NSString *kCollectionViewCellIdentifier = @"Cells";
+const NSTimeInterval kAnimationDuration = 0.20;
+
+@implementation ViewController
+
+- (void)        collectionView:(UICollectionView *)collectionView
+   didHighlightItemAtIndexPath:(NSIndexPath *)indexPath{
+
+    UICollectionViewCell *selectedCell =
+        [collectionView cellForItemAtIndexPath:indexPath];
+    
+    [UIView animateWithDuration:kAnimationDuration animations:^{
+        selectedCell.transform = CGAffineTransformMakeScale(2.0f, 2.0f);
+    }];
+    
+}
+----
+OK! That was easy. How about another example? Let’s say you want to make a cell twice as big as its normal size when it becomes highlighted and then take it back to its original size when it loses its highlighted state. That means, when the user presses her finger down on the cell (before releasing her finger), the cell enlarges to twice its size and then, when she releases her finger, the cell goes back to its original size. For this, we have to implement the collectionView:didHighlightItemAtIndexPath: and the collection View:didUnhighlightItemAtIndexPath: methods of the UICollectionViewDele gate protocol in our collection view controller (remember, collection view controllers, by default, conform to the UICollectionViewDelegate and the UICollectionViewDataSource protocols):
+----
+- (void)        collectionView:(UICollectionView *)collectionView
+ didUnhighlightItemAtIndexPath:(NSIndexPath *)indexPath{
+    
+    UICollectionViewCell *selectedCell =
+        [collectionView cellForItemAtIndexPath:indexPath];
+    
+    [UIView animateWithDuration:kAnimationDuration animations:^{
+        selectedCell.transform = CGAffineTransformMakeScale(1.0f, 1.0f);
+    }];
+    
+}
+     
+- (void)    collectionView:(UICollectionView *)collectionView
+  didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
+    
+    UICollectionViewCell *selectedCell =
+        [collectionView cellForItemAtIndexPath:indexPath];
+    
+    const NSTimeInterval kAnimationDuration = 0.20;
+    
+    [UIView animateWithDuration:kAnimationDuration animations:^{
+        selectedCell.alpha = 0.0f;
+    } completion:^(BOOL finished) {
+        [UIView animateWithDuration:kAnimationDuration animations:^{
+            selectedCell.alpha = 1.0f;
+        }];
+    }];
+}
+----
+As you can see, we are using the CGAffineTransformMakeScale Core Graphics function to create an affine transformation, and then assigning that to the cell itself to create the visual effect of the cell growing twice as large, before shrinking back to its original size.
