@@ -33,4 +33,4 @@ Let’s go into the collection view controller’s implementation file (ViewCont
 
 @end
 ----
-The code is complete for now, but if you remember from Recipe 5.1, if you try to run this code, it will crash because the app delegate is setting the layout object of the col‐ lection view to nil. This problem is still there and will be solved in Recipe 5.3.
+The code is complete for now, but if you remember from Recipe 5.1, if you try to run this code, it will crash because the app delegate is setting the layout object of the collection view to nil. This problem is still there and will be solved in Recipe 5.3.
