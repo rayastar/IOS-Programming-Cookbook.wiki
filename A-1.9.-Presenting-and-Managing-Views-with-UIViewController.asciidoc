@@ -1,7 +1,9 @@
-Problem
+### Problem
 You want to switch among different views in your application.
-Solution
+
+### Solution
 Use the UIViewController class.
+
 Apple’s strategy for iOS development was to use the model-view-controller (MVC) di‐ vision of labor. Views are what get displayed to users, while the model is the data that the app manages, or the engine of the app. The controller is the bridge between the model and the view. The controller, or in this case, the view controller, manages the relationship between the view and the model. Why doesn’t the view do that instead? Well, the answer is quite simple: the view’s code would get messy, and that design choice would tightly couple our views with the model, which is not a good practice.
 View controllers can be loaded from .xib files (for use with Interface Builder), or simply be created programmatically. We will first have a look at creating a view controller without a .xib file.
 Xcode helps us create view controllers. Now that you have created an application using the Empty Application template in Xcode, follow these steps to create a new view con‐ troller for your app:
