@@ -86,7 +86,9 @@ Last but not least, we want to provide the cells to the collection view. For tha
 As you can see, we are using the dequeueReusableCellWithReuseIdentifier:forIn dexPath: instance method of our collection view to pull reusable cells out of the queue. This method expects two parameters: the identifier of the cell that you have registered earlier with the collection view, and the index path at which that cell should be rendered. The index path is given to you in the same collectionView:cellForItemAtIndex Path: method as a parameter, so the only thing that you do have to provide is the identifier of the cell.
 The return value of this method will be a cell of type UICollectionViewCell, which you can configure. In this implementation, the only thing we have done is to set the background color of the cell to the background color that we had chosen earlier for all the cells in that section.
 One last thing to do before we wrap this up is to set the background color of our col‐ lection view to white to make it look a bit better than the default pitch-black color. So implement the viewDidLoad method of your collection view controller and set the background color of your collection view right there:
+----
 - (void) viewDidLoad{
     [super viewDidLoad];
     self.collectionView.backgroundColor = [UIColor whiteColor];
 }
+----
